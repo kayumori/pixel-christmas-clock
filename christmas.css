@@ -1,0 +1,7 @@
+/* The original clock, scene proportions, scroll speed and edge fades are retained. */
+.runner{z-index:6}
+.ground{z-index:7}
+html[data-theme="light"] .track .townscape{opacity:.58}
+html[data-theme="dark"] .track .townscape{opacity:.85;filter:brightness(.9) contrast(.85)}
+.snowfall{position:absolute;inset:0;z-index:5;pointer-events:none}
+.track .cloud{opacity:.45}

@@ -6,7 +6,7 @@
 <title>Pixel Run Clock · Christmas</title>
 <meta name="description" content="雪とクリスマスの飾りで彩った街を走る、ドット絵のフリップ時計ウィジェット。">
 <link rel="icon" href="assets/christmas-icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/santa-run-v6.png" as="image">
+<link rel="preload" href="assets/santa-run-v7.png" as="image">
 <link rel="preload" href="assets/townscape-christmas-v2.png" as="image">
 <link rel="preload" href="assets/mountains-v1.png" as="image">
 <script>
@@ -475,14 +475,14 @@ dv.addEventListener('pointerdown',function(e){
   document.addEventListener('pointerup',up);
 });
 
-// Smooth shoulder-led arm swing; original eight leg poses keep their timing.
+// Right arm holds the sack; only the far left arm swings behind the torso.
 var canvas=document.getElementById('sprite'),ctx=canvas.getContext('2d');
 var runner=document.getElementById('runner'),track=document.getElementById('track');
 var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 var atlas=new Image(),ready=false,lastFrame=-1;
 ctx.imageSmoothingEnabled=false;
 atlas.onload=function(){ready=true;lastFrame=-1};
-atlas.src='assets/santa-run-v6.png';
+atlas.src='assets/santa-run-v7.png';
 function draw(frame){
  ctx.clearRect(0,0,96,96);
  ctx.drawImage(atlas,frame*96,0,96,96,0,0,96,96);

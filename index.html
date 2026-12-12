@@ -6,7 +6,7 @@
 <title>Pixel Run Clock · Christmas</title>
 <meta name="description" content="雪とクリスマスの飾りで彩った街を走る、ドット絵のフリップ時計ウィジェット。">
 <link rel="icon" href="assets/christmas-icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/santa-run-v4.png" as="image">
+<link rel="preload" href="assets/santa-run-v6.png" as="image">
 <link rel="preload" href="assets/townscape-christmas-v2.png" as="image">
 <link rel="preload" href="assets/mountains-v1.png" as="image">
 <script>
@@ -475,27 +475,21 @@ dv.addEventListener('pointerdown',function(e){
   document.addEventListener('pointerup',up);
 });
 
-// Approved original hooded scout, eight pixel sprite frames.
+// Smooth shoulder-led arm swing; original eight leg poses keep their timing.
 var canvas=document.getElementById('sprite'),ctx=canvas.getContext('2d');
 var runner=document.getElementById('runner'),track=document.getElementById('track');
 var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 var atlas=new Image(),ready=false,lastFrame=-1;
 ctx.imageSmoothingEnabled=false;
 atlas.onload=function(){ready=true;lastFrame=-1};
-atlas.src='assets/santa-run-v4.png';
+atlas.src='assets/santa-run-v6.png';
 function draw(frame){
  ctx.clearRect(0,0,96,96);
  ctx.drawImage(atlas,frame*96,0,96,96,0,0,96,96);
- // Stabilize the complete near arm, including its shoulder and elbow.
- // Use the approved first pose while preserving the existing leg cycle.
- [[32,30,23,23],[53,36,21,17]].forEach(function(r){
-  ctx.clearRect(r[0],r[1],r[2],r[3]);
-  ctx.drawImage(atlas,r[0],r[1],r[2],r[3],r[0],r[1],r[2],r[3]);
- });
 }
 function animate(){
  var now=new Date(),sec=now.getSeconds(),fraction=(sec+now.getMilliseconds()/1000)/60;
- var frame=motion.matches?0:Math.floor(performance.now()/100)%8;
+ var frame=motion.matches?0:Math.floor((performance.now()%800)*48/800);
  if(ready&&frame!==lastFrame){draw(frame);lastFrame=frame}
  var p=motion.matches?sec/60:fraction;
  // Both endpoints sit fully outside the clipped track, so the wrap is invisible.
